@@ -1,6 +1,17 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/h2nLSOuW)
 ---
 
+# Operating Systems Assignment-1
+
+## Team Details 
+Team Name - MaxSachs
+
+Team Members:
+- Shardul Junagade (23110297)
+- Romit Mohane (23110279)
+- Nilay Verma (23110219)
+- Harsh Jamgaonkar (23110130)
+
 ## Setup Instructions
 
 #### WSL

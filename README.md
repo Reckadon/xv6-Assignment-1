@@ -8,7 +8,7 @@
 1. run 
     ```bash
     sudo apt update
-    sudo apt install qemu gcc-arm-none-eabi make git 
+    sudo apt install qemu-system gcc-arm-none-eabi make git 
     ```
     This will install the necessary packages, like __qemu__ in your wsl system.
 1. clone the repository in your `home` directory of wsl. (you need github ssh for this).

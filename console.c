@@ -11,6 +11,7 @@
 #include "memlayout.h"
 #include "mmu.h"
 #include "proc.h"
+#include "autocomplete.h"
 
 static void consputc (int);
 
@@ -193,6 +194,10 @@ void consoleintr (int (*getc) (void))
                 consputc(BACKSPACE);
             }
 
+            break;
+
+        case '\t':
+            autocomplete(input.buf, input.w, &input.e); //passses pointer because it can modify the ending point of word in input buffer (by autocompleting it)
             break;
 
         default:

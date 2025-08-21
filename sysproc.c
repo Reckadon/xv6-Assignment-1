@@ -94,3 +94,10 @@ int sys_uptime(void)
 
     return xticks;
 }
+
+
+int sys_ps(void)
+{
+    ps();
+    return 0;
+}

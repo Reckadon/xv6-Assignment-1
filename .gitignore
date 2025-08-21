@@ -1,5 +1,7 @@
 # xv6-ARM Operating System .gitignore
 
+.vscode/
+
 # Build artifacts (from Makefile clean target)
 build/
 *.o

@@ -23,6 +23,7 @@ UPROGS=\
 	_usertests\
 	_wc\
 	_zombie\
+	_ps\
 
 
 all: $(FS_IMAGE)

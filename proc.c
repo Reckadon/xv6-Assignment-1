@@ -68,6 +68,7 @@ static struct proc* allocproc(void)
     found:
     p->state = EMBRYO;
     p->pid = nextpid++;
+    p->syscalls_count = 0;
     release(&ptable.lock);
 
     // Allocate kernel stack.
@@ -197,6 +198,7 @@ int fork(void)
     np->sz = proc->sz;
     np->parent = proc;
     *np->tf = *proc->tf;
+    np->syscalls_count = 0; // start fresh for child
 
     // Clear r0 so that fork returns 0 in the child.
     np->tf->r0 = 0;
@@ -530,3 +532,32 @@ void procdump(void)
 }
 
 
+void
+ps(void)
+{
+    struct proc *p;
+    static char *states[] = {
+        [UNUSED]    "unused",
+        [EMBRYO]    "embryo",
+        [SLEEPING]  "sleep ",
+        [RUNNABLE]  "runble",
+        [RUNNING]   "run   ",
+        [ZOMBIE]    "zombie"
+    };
+
+    cprintf("PID\tPPID\tSTATE\tNAME\tSYSCALLS\n");
+
+    for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
+        if(p->state == UNUSED)
+            continue;
+
+        int ppid = (p->parent) ? p->parent->pid : 0;
+
+        cprintf("%d\t%d\t%s\t%s\t%d\n",
+               p->pid,
+               ppid,
+               states[p->state],
+               p->name,
+               p->syscalls_count);
+    }
+}

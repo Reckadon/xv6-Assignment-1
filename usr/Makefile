@@ -24,6 +24,7 @@ UPROGS=\
 	_wc\
 	_zombie\
 	_ps\
+	_uptime\
 
 
 all: $(FS_IMAGE)

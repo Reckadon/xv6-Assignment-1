@@ -1,31 +1,20 @@
 #include "types.h"
-#include "defs.h"
+#include "user.h"
 #include "autocomplete.h"
 
-// Helper function to print a char array as a string using cprintf
-void print_chars_as_string(const char *arr, int len)
-{
-    char tmp[64];
-    int i;
-    if (len > 63)
-        len = 63;
-    for (i = 0; i < len; i++)
-        tmp[i] = arr[i];
-    tmp[len] = 0;
-    cprintf("%s", tmp);
-}
 // Hardcoded command list
 static char *cmds[] = {
     "ls", "cat", "echo", "mkdir", "rm", "sh", "grep", "kill", "ln", "stressfs", "usertests", "wc", "zombie", "init", 0};
 
-void autocomplete(char *buf, int start, uint *end)
+void autocomplete(char *buf, int start, int *end)
 {
+    // printf(2, "\nautocomplete called with %s and end = %d\n", buf, *end);
     // buf[start] to buf[end-1] is the current line/command
-    int wordlen = *end - start;
+    int wordlen = *end;
     char word[32];
     int i;
     for (i = 0; i < wordlen && i < 31; i++)
-        word[i] = buf[start + i];
+        word[i] = buf[i];
     word[i] = 0;
 
     // search for matches in cmds
@@ -51,23 +40,23 @@ void autocomplete(char *buf, int start, uint *end)
     {
         int cmdlen = strlen(matches[0]);
         int j;
-        // Overwrite the buffer from wordstart with the matched command
+        // Overwrite the buffer from wordth the matched command
         for (j = 0; j < cmdlen; j++)
-            buf[start + j] = matches[0][j];
-        buf[start + cmdlen] = 0; // Null terminate
+            buf[j] = matches[0][j];
+        buf[cmdlen] = 0; // Null terminate
         // Print the rest of the command after the match
-        print_chars_as_string(&matches[0][*end - start], cmdlen - *end + start);
-        *end = start + cmdlen; // Update end to point after the new command
+        printf(2, "%s", &matches[0][*end]);
+        *end = cmdlen; // Update end to point after the new command
     }
     else if (nmatch > 1)
     {
-        cprintf("\n"); 
+        printf(2, "\n");
         // print all the matched commands
         for (i = 0; i < nmatch; i++)
-            cprintf("%s ", matches[i]);
-        cprintf("\n$ ");
-        //re-print the already typed part of the word
-        print_chars_as_string(&buf[start], *end - start);
+            printf(2, "%s ", matches[i]);
+        printf(2, "\n$ ");
+        // re-print the already typed part of the word
+        printf(2, "%s", buf);
     }
     // If no match, do nothing
 }

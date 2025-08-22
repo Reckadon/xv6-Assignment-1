@@ -5,6 +5,6 @@
 // buf: input buffer
 // start: start pointer of the current line in the buffer
 // end: end pointer of the current line in the buffer
-void autocomplete(char *buf, int start, uint *end);
+void autocomplete(char *buf, int start, int *end);
 
 #endif // AUTOCOMPLETE_H

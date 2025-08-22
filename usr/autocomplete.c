@@ -1,10 +1,46 @@
 #include "types.h"
 #include "user.h"
+#include "fs.h"
+#include "stat.h"
 #include "autocomplete.h"
 
-// Hardcoded command list
-static char *cmds[] = {
-    "ls", "cat", "echo", "mkdir", "rm", "sh", "grep", "kill", "ln", "stressfs", "usertests", "wc", "zombie", "init", 0};
+// function to open and read the root of the file system of the OS and get command names
+static int get_cmds(char cmds[][32], int max_cmds)
+{
+    int fd, ncmds = 0;
+    struct dirent de;
+    struct stat st;
+    if ((fd = open(".", 0)) < 0)
+        return 0;
+
+    while (read(fd, &de, sizeof(de)) == sizeof(de))
+    {
+        if (de.inum == 0)
+            continue;
+        char path[64];
+        strcpy(path, "./");
+        memmove(path + 2, de.name, DIRSIZ);
+        path[2 + DIRSIZ] = 0;
+        if (stat(path, &st) < 0)
+            continue;
+        if (st.type == T_FILE)
+        {
+            // Copy name, trim trailing spaces
+            int k = DIRSIZ;
+            while (k > 0 && de.name[k - 1] == ' ')
+                k--;
+            int j;
+            for (j = 0; j < k && j < 31; j++)
+                cmds[ncmds][j] = de.name[j];
+            cmds[ncmds][j] = 0;
+            ncmds++;
+            if (ncmds >= max_cmds)
+                break;
+        }
+    }
+    close(fd);
+    return ncmds;
+}
 
 void autocomplete(char *buf, int start, int *end)
 {
@@ -17,10 +53,14 @@ void autocomplete(char *buf, int start, int *end)
         word[i] = buf[i];
     word[i] = 0;
 
+    // get command list from user commands in file system
+    char cmds[64][32];
+    int ncmds = get_cmds(cmds, 64);
+
     // search for matches in cmds
     int nmatch = 0;
     char matches[20][32];
-    for (i = 0; cmds[i]; i++)
+    for (i = 0; i < ncmds; i++)
     {
         int j = 0;
         while (word[j] && cmds[i][j] && word[j] == cmds[i][j])

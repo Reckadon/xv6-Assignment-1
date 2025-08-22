@@ -142,6 +142,7 @@ void
     exit();
 }
 
+#define C(x) ((x) - '@') // Control-x
 int getcmd(char *buf, int nbuf)
 {
     printf(2, "$ ");
@@ -161,8 +162,8 @@ int getcmd(char *buf, int nbuf)
             return 0;
         }
 
-        if (c == '\b' || c == 0x7f)
-        { // Backspace
+        if (c == '\b' || c == 0x7f || c == C('H')) // Backspace
+        {
             if (i > 0)
             {
                 i--;
@@ -172,8 +173,18 @@ int getcmd(char *buf, int nbuf)
             continue;
         }
 
-        if (c == '\t')
-        { // Tab for autocomplete
+        if (c == C('U')) // Ctrl+U: kill line
+        {
+            while (i > 0)
+            {
+                i--;
+                printf(2, "\b \b");
+            }
+            continue;
+        }
+
+        if (c == '\t') // Tab for autocomplete
+        {
             autocomplete(buf, 0, &i);
             continue;
         }

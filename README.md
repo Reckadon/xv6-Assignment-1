@@ -66,7 +66,8 @@ $ ps                   # List processes with details
     - Syntax: `pause <seconds>`
     - Sleeps for the specified number of seconds using the `sleep` system call and exits with status 0 on completion.
     - Implementation details:
-        - Validates the user input: check time arguement is present, time argurement is valid and a single time arguement is present.
+        - Validates the user input: check time arguement is present and a single time arguement is present.
+        - No need to test for non-numeric or negative inputs since `atoi` returns `0` for such cases.
         - Calls the `sleep` system call, passing `seconds * 10` as arguement since `sleep` expects number of ticks.
         - Notifies the user when process is awake.
     - Usage:

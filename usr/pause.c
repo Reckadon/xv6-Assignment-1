@@ -22,11 +22,7 @@ main(int argc, char *argv[])
     // Convert string argument to integer
     seconds = atoi(argv[1]);
     
-    // Check for invalid input (negative numbers)
-    if(seconds < 0) {
-        printf(2, "pause: invalid time '%s'\n", argv[1]);
-        exit();
-    }
+    // no need to test for negative and non-numeric input since atoi() will return 0 for such cases
     
     // Sleep for the specified number of seconds
     // Note: sleep() takes ticks, and there are 10 ticks per second

@@ -55,13 +55,10 @@ $ ps                   # List processes with details
 ## Assignment 1: Implemented features
 
 - __Uptime command (2 pts)__
-    - Prints how long the system has been running since boot.
-    - Usage:
-        ```bash
-        $ uptime
-        # e.g., outputs uptime in ticks and/or seconds
-        ```
-
+    - Syntax: 'uptime'
+    - Prints how long the system has been running since boot in seconds.
+    - uptime.c file can be used by the user to call the uptime() system call which invokes the sys_uptime()       defined in sysproc.c.sys_uptime reads the clock ticks since the boot and returns it. uptime.c converts the ticks to seconds(10 ticks = 1 second) adn then prints it.
+  
 - __Pause command (3 pts)__
     - Syntax: `pause <seconds>`
     - Sleeps for the specified number of seconds using the `sleep` system call and exits with status 0 on completion.

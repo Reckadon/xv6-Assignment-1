@@ -13,6 +13,7 @@ main(int argc, char *argv[])
         exit();
     }
 
+    // Check for too many arguments
     if(argc > 2){
         printf(2, "pause: too many arguments, expected 1\n");
         exit();
@@ -21,7 +22,7 @@ main(int argc, char *argv[])
     // Convert string argument to integer
     seconds = atoi(argv[1]);
     
-    // Validate input
+    // Check for invalid input (negative numbers)
     if(seconds < 0) {
         printf(2, "pause: invalid time '%s'\n", argv[1]);
         exit();

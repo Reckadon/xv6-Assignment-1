@@ -65,7 +65,10 @@ $ ps                   # List processes with details
 - __Pause command (3 pts)__
     - Syntax: `pause <seconds>`
     - Sleeps for the specified number of seconds using the `sleep` system call and exits with status 0 on completion.
-    - Validates arguments; prints an error if the argument is missing or invalid (non-numeric).
+    - Implementation details:
+        - Validates the user input: check time arguement is present, time argurement is valid and a single time arguement is present.
+        - Calls the `sleep` system call, passing `seconds * 10` as arguement since `sleep` expects number of ticks.
+        - Notifies the user when process is awake.
     - Usage:
         ```bash
         $ pause 5

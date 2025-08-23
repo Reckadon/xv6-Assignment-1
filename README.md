@@ -82,8 +82,8 @@ $ ps                   # List processes with details
         - Then, the user level program - shell (`sh.c`) tries to read from the input buffer, using the `consoleread()` kernel level function. The pointers responsible for specifying the position from where the reading takes place are `input.r`, `input.e` and `input.w` in `console.c`. This gives the `sh.c` program the current line in its `buf` variable.
         - The `getcmd()` function was modified to handle all the logic of the key inputs similar to the logic in the original `consoleintr()` function (printable letters and special keys). The __tab__ key is mapped to call the `autocomplete()` function present in `autocomplete.c`
         - The `autocomplete()` function firstly tries to build the commands list by parsing the OS' file system using the `get_cmds()` function. This function uses similar logic like `ls.c` user program. (commit [adaa87f](https://github.com/IITGN-Operating-Systems/programming-assignment-1-maxsachs/commit/adaa87fb191f6f1bb446dd961f8674a9d0a05838))
-        - Then, a loop iterated over all the commands and checks for a prefix match with the current `word` from the input buffer. It then completes the word if only 1 unique command matched, otherwise prints all the possible commands, whilst reprinting the already typed letters.
-
+        - A loop iterates over all the commands and checks for a prefix match with the current `word` from the input buffer. It then completes the word if only 1 unique command matched, otherwise prints all the possible commands, whilst reprinting the already typed letters.
+        - Then, we used `tries` data structure, popularly used for this exact purpose of autocomplete suggestions, to store the available user commands.`build_cmd_trie()` function is called to build the trie by parsing the root directory of the OS. Then, traversal is performed on the trie, and `trie_collect()` function is used to provide autocomplete functionality by getting all matching commands. (commit [07613f0](https://github.com/IITGN-Operating-Systems/programming-assignment-1-maxsachs/commit/07613f0888e94c8a83aa7a3bbd21a82c8c3c907a))
         
 
 

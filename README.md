@@ -97,9 +97,9 @@ $ ps                   # List processes with details
     - *Changelog:*
         - Added a new field `syscalls_count` in the `proc` struct (`proc.h`) to track the number of system calls each process has invoked.  <!-- - Initialized this counter in `allocproc()` and reset it properly when a process forks so that child processes start from zero.-->
         - Hooked into the `syscall()` handler (`syscall.c`) to increment this counter every time a process makes a system call.
-        - Wrote a new kernel-side helper `ps()` in `proc.c` which walks through the process table, skips unused slots, and prints process information. For the parent PID, it safely handles the root process by printing `0` when there’s no parent.
-        - Registered a new syscall `sys_ps()` in `sysproc.c`, updated `syscall.h`, and wired it into the syscall dispatch table in `syscall.c`.
-        - Added a user-space stub `ps()` (in `user.h`, `usys.S`) and a new user program `ps.c` which just invokes the syscall and exits.
-        - Modified `usr/Makefile` to compile the `ps` binary into the filesystem so that the shell can execute it.
+        - Wrote a new kernel-side helper `ps()` in `proc.c` that iterates through the process table, skips unused slots, and prints process information. For the parent PID, it safely handles the root process by printing `0` when there’s no parent.
+        - Registered a new syscall `sys_ps()` in `sysproc.c` to expose this to userspace, updated `syscall.h`, and wired it into the syscall table in `syscall.c`.
+        - Added a user-space stub `ps()` (in `user.h`, `usys.S`) and then wrote a saimple `ps.c` user program which just invokes the syscall and exits.
+        - Finally, modified `usr/Makefile` to compile the `ps` binary into the filesystem so that the users can execute it from the shell.
    - **Usage Example:** ![ps_run](./docs/assets/ps_run.jpg)
    <!-- - This gives a live snapshot of the process table directly from the kernel, along with per-process syscall counts, which makes it easier to debug and understand process behavior. -->

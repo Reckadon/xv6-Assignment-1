@@ -88,7 +88,7 @@ $ ps                   # List processes with details
     - **Syntax:** `ps`
     - **Commit Link:** [
 5dab3e2
-](https://github.com/IITGN-Operating-Systems/programming-assignment-1-maxsachs/commit/5dab3e2526f75b4b900435553c713c8f5c3d35f8)
+](https://github.com/Reckadon/xv6-Assignment-1/commit/5dab3e2526f75b4b900435553c713c8f5c3d35f8)
     - Prints a table of all processes with the following details:  
         **PID, PPID, STATE, PROCESS NAME, SYSCALLS** (number of system calls invoked by each process).  
     - *Changelog:*
